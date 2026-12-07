@@ -1,0 +1,26 @@
+@model IEnumerable<MvcMovie.Models.AppUser>
+
+<h1>Users</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Name</td>
+            <td>
+                <a asp-action="Recommend"
+                   asp-route-id="@user.Id">
+                    Recommend
+                </a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

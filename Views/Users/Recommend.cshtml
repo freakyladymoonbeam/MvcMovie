@@ -1,0 +1,26 @@
+@model MvcMovie.Models.RecommendationViewModel
+
+<h1>Recommendations for @Model.UserName</h1>
+
+<p>
+    <strong>Favorite Genre:</strong>
+    @Model.FavoriteGenre
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Movie</th>
+            <th>Average Stars</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var movie in Model.Recommendations)
+    {
+        <tr>
+            <td>@movie.Title</td>
+            <td>@movie.AverageStars.ToString("0.0")</td>
+        </tr>
+    }
+    </tbody>
+</table>
